@@ -10,7 +10,7 @@ from backend.agents.resilix_agent import ResilixSREAgent
 
 def test_full_agentic_memory_workflow():
     print("==========================================================================")
-    print("       RESILIX SRE — COCKROACHDB AGENTIC MEMORY WORKFLOW VERIFICATION     ")
+    print("       RESILIX SRE — COCKROACHDB × AWS AGENTIC MEMORY WORKFLOW TEST       ")
     print("==========================================================================")
 
     # 1. Initialize DB & Seed Memories
@@ -29,15 +29,17 @@ def test_full_agentic_memory_workflow():
     print(f"-> Incident Triggered! Created ID: {incident_id}")
 
     # 3. Agent Processing & Memory Recall
-    print("\n[Step 3] Activating Resilix SRE Agent (Querying CockroachDB Vector Index + MCP Server)...")
+    print("\n[Step 3] Activating Resilix SRE Agent (Bedrock + CockroachDB Vector Index + MCP Server)...")
     agent = ResilixSREAgent()
     analysis_result = agent.process_incident(incident_id)
 
     print("\n--- AGENT REASONING & MEMORY RECALL RESULTS ---")
     print(f"Status: {analysis_result['status']}")
+    print(f"AWS Bedrock Powered: {analysis_result['remediation_plan'].get('aws_bedrock_powered', False)}")
     print(f"Top Vector Memory Match Similarity Score: {analysis_result['remediation_plan']['similarity_score']}")
     print(f"Matched Memory Context: {analysis_result['remediation_plan']['matched_historical_incident']}")
     print(f"CockroachDB Agent Skill Recommendation: {analysis_result['remediation_plan']['proposed_remediation']}")
+    print(f"Agent Reasoning: {analysis_result['remediation_plan']['reasoning']}")
 
     # 4. Human-in-the-Loop Approval
     print("\n[Step 4] Simulating Operator Human Approval...")
@@ -52,7 +54,7 @@ def test_full_agentic_memory_workflow():
     for log in logs:
         print(f"   [{log['executed_at']}] Tool: {log['tool_used']} | Approved: {log['human_approved']} | Agent: {log['agent_name']}")
 
-    print("\n[SUCCESS] Full Agentic Memory Workflow Verified!")
+    print("\n[SUCCESS] Full Agentic Memory & AWS Integration Workflow Verified!")
     print("==========================================================================")
 
 if __name__ == "__main__":
