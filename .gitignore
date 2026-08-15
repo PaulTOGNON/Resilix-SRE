@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.coverage
+
+# Node.js
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# Environment & Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# IDE & System
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

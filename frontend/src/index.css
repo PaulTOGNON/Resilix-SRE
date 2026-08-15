@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --bg-dark: #07090E;
+  --bg-card: #0F131D;
+  --bg-card-hover: #161C2B;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-color-glow: rgba(0, 245, 160, 0.3);
+  
+  --crdb-green: #00F5A0;
+  --crdb-purple: #6933FF;
+  --aws-orange: #FF9900;
+  --status-critical: #FF3B30;
+  --status-warning: #FF9500;
+  --status-success: #34C759;
+  
+  --text-main: #F1F5F9;
+  --text-muted: #94A3B8;
+  --text-dim: #64748B;
+  
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(105, 51, 255, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(0, 245, 160, 0.06) 0%, transparent 45%);
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(15, 19, 29, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.glass-panel-glow {
+  background: rgba(15, 19, 29, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color-glow);
+  box-shadow: 0 0 20px rgba(0, 245, 160, 0.08);
+}
+
+/* Terminal & Code */
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--crdb-green) 0%, #00C882 100%);
+  color: #07090E;
+  font-weight: 700;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  font-family: var(--font-sans);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(0, 245, 160, 0.35);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Status Badges */
+.badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.badge-critical {
+  background: rgba(255, 59, 48, 0.15);
+  color: var(--status-critical);
+  border: 1px solid rgba(255, 59, 48, 0.3);
+}
+
+.badge-warning {
+  background: rgba(255, 149, 0, 0.15);
+  color: var(--status-warning);
+  border: 1px solid rgba(255, 149, 0, 0.3);
+}
+
+.badge-success {
+  background: rgba(52, 199, 89, 0.15);
+  color: var(--status-success);
+  border: 1px solid rgba(52, 199, 89, 0.3);
+}
+
+.badge-purple {
+  background: rgba(105, 51, 255, 0.15);
+  color: #A78BFA;
+  border: 1px solid rgba(105, 51, 255, 0.3);
+}
+
+.badge-crdb {
+  background: rgba(0, 245, 160, 0.15);
+  color: var(--crdb-green);
+  border: 1px solid rgba(0, 245, 160, 0.3);
+}
+
+.badge-aws {
+  background: rgba(255, 153, 0, 0.15);
+  color: var(--aws-orange);
+  border: 1px solid rgba(255, 153, 0, 0.3);
+}
+
+/* Live Pulse Indicator */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--crdb-green);
+  box-shadow: 0 0 10px var(--crdb-green);
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(0, 245, 160, 0.7);
+  }
+  70% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 8px rgba(0, 245, 160, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(0, 245, 160, 0);
+  }
+}
