@@ -87,30 +87,42 @@ When production incidents occur (deadlocks, spike in query latencies, connection
 ### Prerequisites
 - Python 3.10+
 - Node.js 18+
-- CockroachDB (Cloud cluster or local single-node via Docker)
+- CockroachDB (Cloud Serverless cluster OR local single-node via Docker OR zero-setup fallback)
 
 ### 1. Clone & Set Up Environment
 
 ```bash
-git clone https://github.com/your-username/Resilix-SRE.git
+git clone https://github.com/PaulTOGNON/Resilix-SRE.git
 cd Resilix-SRE
 ```
 
 Create a `.env` file in the root:
 
 ```env
+# CockroachDB Connection String (Cloud Serverless or Local)
+# Option A (CockroachDB Cloud): postgresql://<user>:<password>@<cluster_name>.cockroachlabs.cloud:26257/resilix_sre?sslmode=verify-full
+# Option B (Local Docker): postgresql://root@localhost:26257/resilix_sre?sslmode=disable
 DATABASE_URL=postgresql://root@localhost:26257/resilix_sre?sslmode=disable
+
+# AWS Credentials for Amazon Bedrock Claude 3.5 & Titan Text Embeddings
 AWS_REGION=us-east-1
-AWS_ACCESS_KEY_ID=your_key
-AWS_SECRET_ACCESS_KEY=your_secret
+AWS_ACCESS_KEY_ID=your_aws_access_key
+AWS_SECRET_ACCESS_KEY=your_aws_secret_key
+
+# CockroachDB Cloud Managed MCP Server Endpoint
 COCKROACH_MCP_URL=https://cockroachlabs.cloud/mcp
 ```
 
-### 2. Launch Local CockroachDB & Backend
+### 2. Launch CockroachDB & Backend Server
 
 ```bash
-# Start local CockroachDB via Docker
+# Option A: Connect to CockroachDB Cloud Serverless (Free at https://cockroachlabs.cloud/signup)
+# Simply paste your Cloud connection string into DATABASE_URL in .env
+
+# Option B: Run local CockroachDB via Docker
 docker-compose up cockroachdb -d
+
+# Option C: Zero-Setup (App automatically runs in resilient in-memory mode if DB is offline)
 
 # Install Python dependencies & initialize schema
 cd backend
@@ -118,14 +130,14 @@ python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 
-# Seed database schema & historical memories
+# Seed database schema & historical incident memories
 python seed_data.py
 
-# Start FastAPI server
+# Start FastAPI Agent Backend
 uvicorn main:app --reload --port 8000
 ```
 
-### 3. Launch Frontend Dashboard
+### 3. Launch Frontend Control Dashboard
 
 ```bash
 cd ../frontend
@@ -133,13 +145,13 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the Resilix SRE Dashboard.
+Open [http://localhost:3000](http://localhost:3000) (or `http://localhost:5173`) to interact with the Resilix SRE Control Dashboard.
 
 ---
 
 ## 🧪 Testing Memory Persistence & Resilience
 
-Run the test suite to verify that incident state and vector memories persist across simulated agent restarts:
+Run the automated test suite to verify that incident state, vector recall, MCP telemetry, and Agent Skills function end-to-end:
 
 ```bash
 python scripts/test_memory_flow.py
